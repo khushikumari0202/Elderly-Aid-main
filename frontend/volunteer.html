@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard - Elderly Assistance Portal</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/volunteer-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 1rem 2rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 15px;
+            border-radius: 8px;
+        }
+
+        .logout-btn {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .logout-btn i {
+            margin-right: 5px;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+        }
+
+        .welcome-banner h2 {
+            color: #0277bd;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-banner p {
+            color: #546e7a;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-column p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2,
+        h3 {
+            color: #4e73df;
+        }
+
+        .task-list {
+            margin-top: 1rem;
+        }
+
+        .task-card {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #eef2ff;
+        }
+
+        .task-card button {
+            margin-top: 0.5rem;
+        }
+
+        button {
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .accept-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .reject-btn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="elderly logo.png" alt="Elderly Assistance Portal Logo">
+                    <h1>Elderly Assistance Portal</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <span>Welcome to your dashboard</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div class="welcome-banner">
+        <h2>Welcome to Your Personal Dashboard</h2>
+        <p>Manage your profile, request assistance, and keep track of your activities all in one place.</p>
+    </div>
+
+    <main class="dashboard-container">
+        <section class="profile-section">
+            <h2>Welcome, <span id="volunteerName">Volunteer</span></h2><br>
+            <h3>T&C</h3><br>
+            <p>
+                1. Accept the request only if you are compatible with the help needed, urgency, location, and budget per
+                day.
+            </p><br>
+            <p>
+                2. When rejecting a request, you must provide a reason to the portal(On call if made by Portal).
+            </p><br>
+            <p>
+                3. After completing the service, you will receive payment through the portal. No cash transactions with
+                the elder are allowed.
+            </p><br>
+
+        </section>
+
+        <section class="task-section">
+            <h3>Available Tasks</h3>
+            <div id="taskList" class="task-list">No tasks available yet.</div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <p>Elderly Assistance Portal connects seniors with volunteers and services to improve quality of life
+                    and independence.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="faq.html">FAQs</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="privacy_policy.html">Privacy Policy</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> Helpline: 1-800-555-HELP</p>
+                <p><i class="fas fa-envelope"></i> support@elderlyassistance.org</p>
+                <div class="social-icons">
+                    <a href="facebook.com"><i class="fab fa-facebook"></i></a>
+                    <a href="x.com"><i class="fab fa-twitter"></i></a>
+                    <a instagram.com><i class="fab fa-instagram"></i></a>
+                    <a href="linkedin.com"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Elderly Assistance Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // storage se volunteer id nikalna hai
+            const volunteerId = localStorage.getItem('userId');
+
+            // login fail krne ke baad redirect krna hai if not authenticated
+            if (!volunteerId) {
+                alert('Unauthorized access. Redirecting to login.');
+                window.location.href = 'loginPage.html';
+                return;
+            }
+            const volunteerName = localStorage.getItem('userName') || 'Volunteer';
+            document.getElementById('volunteerName').textContent = volunteerName;
+
+            // Fetch Volunteer Data
+            async function fetchVolunteerData() {
+                try {
+                    const response = await fetch(`${config.API_URL}/users/${volunteerId}`); //for render
+                    if (!response.ok) throw new Error('Failed to fetch volunteer data');
+
+                    const volunteerData = await response.json();
+                    document.getElementById('volunteerName').textContent = volunteerData.name;
+                    document.getElementById('volunteerSkills').textContent = volunteerData.skills || '--';
+                    document.getElementById('volunteerLocation').textContent = volunteerData.location || '--';
+                    document.getElementById('volunteerAvailability').textContent = volunteerData.availability || '--';
+                    document.getElementById('volunteerPayment').textContent = volunteerData.paymentRate || '--';
+                } catch (error) {
+                    console.error('Error fetching volunteer data:', error);
+                }
+            }
+
+            // Fetch Available Tasks (Only pending)
+            async function fetchTasks() {
+                try {
+                    const response = await fetch(`${config.API_URL}/tasks/pending`);
+                    if (!response.ok) throw new Error('Failed to fetch tasks');
+
+                    const tasks = await response.json();
+                    const taskList = document.getElementById('taskList');
+                    taskList.innerHTML = tasks.length === 0
+                        ? 'No tasks available.'
+                        : tasks.map(task => `
+                    <div class="task-card" id="task-${task._id}">
+                        <p><strong>Help Needed:</strong> ${task.helpType}</p>
+                        <p><strong>Urgency:</strong> ${task.urgency}</p>
+                        <p><strong>Location:</strong> ${task.location}</p>
+                        <p><strong>Date and time:</strong> ${task.preferredTime}</p>
+                        <p><strong>Budget Per Day(Rs):</strong> ${task.budget}</p>
+                        ${task.medicalHistory ? `<p><strong>Medical History:</strong> <a href="${config.API_URL.replace('/api', '')}${task.medicalHistory}" target="_blank">Click here</a></p>` : ''}
+
+                        <button class="accept-btn" onclick="acceptTask('${task._id}')">Accept</button>
+                        <button class="reject-btn" onclick="rejectTask('${task._id}')">Reject</button>
+                        
+                    </div>
+                `).join('');
+                } catch (error) {
+                    console.error('Error fetching tasks:', error);
+                }
+            }
+
+
+            window.acceptTask = async (taskId) => {
+                try {
+                    const response = await fetch(`${config.API_URL}/tasks/${taskId}/accept`, { //for render
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ volunteerId }),
+                    });
+
+                    if (!response.ok) throw new Error('Failed to accept task');
+
+                    const { elderContact } = await response.json();
+                    alert(`Task accepted successfully! Dialing: ${elderContact}`);
+
+                    // Open dial pad with elder's number
+                    window.location.href = `tel:${elderContact}`;
+
+                    // Remove accepted task from UI
+                    document.getElementById(`task-${taskId}`).remove();
+                } catch (error) {
+                    alert('Error accepting task.');
+                }
+            };
+
+
+            window.rejectTask = async (taskId) => {
+                try {
+                    const response = await fetch(`${config.API_URL}/tasks/${taskId}/reject`, { //for render
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ rejectionMessage: 'Task rejected by volunteer.' }),
+                    });
+
+                    if (!response.ok) throw new Error('Failed to reject task');
+                    alert('Task rejected successfully.');
+
+                    // Remove rejected task from UI
+                    document.getElementById(`task-${taskId}`).remove();
+                } catch (error) {
+                    alert('Error rejecting task.');
+                }
+            };
+
+            window.logout = () => {
+                localStorage.removeItem('userId');
+                window.location.href = 'index.html';
+            };
+
+            await fetchVolunteerData();
+            await fetchTasks();
+        });
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elderly Dashboard - Elderly Assistance Portal</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/elderly-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 1rem 2rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 15px;
+            border-radius: 8px;
+        }
+
+        .logout-btn {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .logout-btn i {}
+
+        .logout-btn:hover {}
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+        }
+
+        .welcome-banner h2 {
+            color: #0277bd;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-banner p {
+            color: #546e7a;
+            font-size: 0.9rem;
+        }
+
+        .request-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .request-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {}
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.3);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-column p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2,
+        h3 {
+            color: #4e73df;
+        }
+
+        form label {
+            display: block;
+            margin: 1rem 0 0.5rem;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #4e73df;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3759b8;
+        }
+
+        #volunteerList {
+            margin-top: 1rem;
+        }
+
+        #rejectionMessage {
+            color: #f44336;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="elderly logo.png" alt="Elderly Assistance Portal Logo">
+                    <h1>Elderly Assistance Portal</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <span>Welcome to your dashboard</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div class="welcome-banner">
+        <h2>Welcome to Your Personal Dashboard</h2>
+        <p>Manage your profile, request assistance, and keep track of your activities all in one place.</p>
+    </div>
+    <main class="dashboard-container">
+
+        <!-- Profile Section -->
+        <section class="profile-section">
+            <h2>Welcome, <span id="elderName">Dear Elder</span></h2><br>
+            <!-- <p><strong>Age:</strong> <span id="elderAge">--</span></p>
+            <p><strong>Location:</strong> <span id="elderLocation">--</span></p>
+            <p><strong>Specific Needs:</strong> <span id="elderNeeds">--</span></p>
+            <p><strong>Health Conditions:</strong> <span id="elderHealth">--</span></p>
+            <p><strong>Contact:</strong> <span id="elderContact">--</span></p>
+            <div id="rejectionMessage"></div> Display rejection message -->
+            <p>
+                1. Grocery Shopping: Help with buying and delivering groceries to your home.
+            </p><br>
+            <p>
+                2. Transportation: Safe rides for medical visits, errands, and social activities.
+            </p><br>
+            <p>
+                3. Companionship: Friendly conversations, games, and emotional support for seniors.
+            </p><br>
+            <p>
+                4. Healthcare Support: Medication reminders and help with doctor appointments.
+            </p><br>
+            <p>
+                5. Personalized Care: Customized services to meet each elderly person's needs.
+            </p><br>
+            <p>
+                6. Elder can always add thier own budget . The budget is flexible, and elders and volunteers can discuss
+                it on our portal.
+            </p><br>
+        </section>
+
+        <!-- Assistance Request Form -->
+        <section class="request-section">
+            <h3>Submit Assistance Request</h3>
+            <form id="request-form">
+                <label for="helpType">Help Needed:</label>
+                <select id="helpType" required>
+                    <option value="" disabled selected>Select a type of service</option>
+                    <option value="grocery">Grocery Shopping</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="companionship">Companionship</option>
+                    <option value="healthcare">Healthcare Support</option>
+                    <option value="personalized">Personalized Care</option>
+                </select>
+
+                <label for="urgency">Urgency:</label>
+                <select id="urgency" required>
+                    <option value="low">Low - Within a week</option>
+                    <option value="medium">Medium - Within 2-3 days</option>
+                    <option value="high">High - As soon as possible</option>
+                </select>
+
+                <label for="preferredTime">Preferred Date and Time:</label>
+                <input type="text" id="preferredTime" placeholder="Add time" required>
+
+                <label for="location">Location:</label>
+                <input type="text" id="location" placeholder="Your location" required>
+
+                <label for="budget">Budget:</label>
+                <input type="number" id="budget" placeholder="Estimated budget per day" required>
+                <!-- changes -->
+                <label for="medicalHistory">Upload Medical History (PDF only):</label>
+                <input type="file" id="medicalHistory" name="medicalHistory" accept=".pdf">
+
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-paper-plane"></i> Submit Request
+                </button>
+            </form>
+        </section>
+
+        <!-- Available Volunteers -->
+        <section class="volunteer-section" style="font-family: 'Poppins', sans-serif;">
+            <h3>Assistance Request T&C</h3><br>
+            <p>
+                1. Upon submitting an assistance request, volunteers will be notified and can choose to accept or
+                decline your request.
+            </p><br>
+            <p>
+                2. Volunteers have the right to accept or reject any assistance request based on their availability.
+            </p><br>
+            <p>
+                3. If a volunteer accepts your request, you will be redirected to a secure, encrypted messaging and
+                calling system for further communication.
+            </p><br>
+            <p>
+                4. It may take up to 5 hours to match you with a suitable volunteer. We appreciate your patience.
+            </p><br>
+            <p>
+                5. Use "Submit Assistance Request" only when Urgency Needed.
+            </p><br>
+            <!-- <div id="volunteerList">No available volunteers yet.</div> -->
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <p>Elderly Assistance Portal connects seniors with volunteers and services to improve quality of life
+                    and independence.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="faq.html">FAQs</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="privacy_policy.html">Privacy Policy</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> Helpline: 324-829-593-HELP</p>
+                <p><i class="fas fa-envelope"></i> support@elderlyassistance.org</p>
+                <div class="social-icons">
+                    <a href="facebook.com"><i class="fab fa-facebook"></i></a>
+                    <a href="twitter.com"><i class="fab fa-twitter"></i></a>
+                    <a href="instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a href="linkdin.com"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Elderly Assistance Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS File -->
+    <script src="config.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

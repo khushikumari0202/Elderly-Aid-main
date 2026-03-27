@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Elderly Assistance Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f5f7fb;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Design Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .circle-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(78, 115, 223, 0.1) 0%, rgba(78, 115, 223, 0.2) 100%);
+            top: -250px;
+            right: -100px;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(74, 192, 210, 0.15) 0%, rgba(74, 192, 210, 0.25) 100%);
+            bottom: -50px;
+            left: -100px;
+        }
+
+        .pattern {
+            position: absolute;
+            opacity: 0.03;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%234e73df' fill-opacity='0.08' d='M0,128L48,133.3C96,139,192,149,288,138.7C384,128,480,96,576,90.7C672,85,768,107,864,128C960,149,1056,171,1152,165.3C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat;
+            background-size: cover;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.4;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(78, 115, 223, 0.2);
+            border-radius: 15px;
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+            transform: rotate(25deg);
+        }
+        
+        .shape-2 {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(74, 192, 210, 0.2);
+            border-radius: 50%;
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .shape-3 {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(238, 96, 156, 0.15);
+            border-radius: 8px;
+            bottom: 25%;
+            right: 10%;
+            animation-delay: 4s;
+            transform: rotate(15deg);
+        }
+        
+        .shape-4 {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(78, 115, 223, 0.2);
+            border-radius: 10px;
+            bottom: 30%;
+            left: 15%;
+            animation-delay: 6s;
+            transform: rotate(45deg);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Enhanced Header Styles */
+        .navbar {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(78, 115, 223, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .navbar::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            z-index: 1;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo img {
+            height: 45px;
+            margin-right: 15px;
+            border-radius: 8px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .help-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .help-link:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Register Container Styles */
+        .register-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 70px;
+            height: 70px;
+            background-color: rgba(78, 115, 223, 0.1);
+            border-radius: 12px;
+            z-index: -1;
+            transform: rotate(45deg);
+        }
+
+        h2 {
+            text-align: center;
+            color: #4e73df;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #e1e5eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #f9fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4e73df;
+            box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(78, 115, 223, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(78, 115, 223, 0.25);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        p {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6c757d;
+        }
+
+        a {
+            color: #4e73df;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #224abe;
+            text-decoration: underline;
+        }
+
+        .user-type-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+        }
+
+        .user-type-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.8rem;
+            background-color: #f5f7fb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .user-type-tab.active {
+            color: #4e73df;
+            border-bottom: 3px solid #4e73df;
+            background-color: #fff;
+        }
+
+        .user-type-select {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .register-container {
+                margin: 2rem 1rem;
+                padding: 1.5rem;
+            }
+            
+            .circle-1 {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .circle-2 {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Design Elements -->
+    <div class="bg-elements">
+        <div class="pattern"></div>
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="wave"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="elderly logo.png" alt="Elderly Assistance Portal Logo">
+                    <h1>Elderly Assistance Portal</h1>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <a href="faq.html" class="help-link">Need Help?</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="register-container">
+        <h2>Create Your Account</h2>
+        <form id="register-form">
+            <div class="user-type-tabs">
+                <div class="user-type-tab active" data-value="elderly">Elderly</div>
+                <div class="user-type-tab" data-value="volunteer">Volunteer</div>
+            </div>
+            
+            <div class="user-type-select">
+                <select id="userType" name="userType" required>
+                    <option value="elderly">Elderly</option>
+                    <option value="volunteer">Volunteer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="form-group" id="extra-fields"></div>
+
+            <button type="submit" class="btn btn-primary">Register</button>
+            <p>Already have an account? <a href="loginPage.html" id="login-link">Login</a></p>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Elderly Assistance Portal. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userType = document.getElementById('userType');
+            const extraFields = document.getElementById('extra-fields');
+            const userTypeTabs = document.querySelectorAll('.user-type-tab');
+
+            const renderFields = (type) => {
+                extraFields.innerHTML = '';
+
+                if (type === 'elderly') {
+                    extraFields.innerHTML = `
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="needs">Specific Needs</label>
+                            <textarea id="needs" name="needs" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact</label>
+                            <input type="text" id="contact" name="contact" required>
+                        </div>`;
+                } else if (type === 'volunteer') {
+                    extraFields.innerHTML = `
+                        <div class="form-group">
+                            <label for="skills">Skills</label>
+                            <input type="text" id="skills" name="skills" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="availability">Availability</label>
+                            <input type="text" id="availability" name="availability" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentRate">Payment Rate</label>
+                            <input type="number" id="paymentRate" name="paymentRate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" required>
+                        </div>
+                        <div class="form-group">
+                        <label for="Valid Government ID">Upload Your Government ID(PDF only):</label>
+                        <input type="file" id="governmentID" name="governmentID" accept=".pdf">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact</label>
+                            <input type="text" id="contact" name="contact" required>
+                        </div>`;
+                }
+            };
+
+            // Initialize with default value
+            renderFields(userType.value);
+
+            // Handle dropdown changes
+            userType.addEventListener('change', (e) => {
+                renderFields(e.target.value);
+                
+                // Update tabs to match dropdown
+                userTypeTabs.forEach(tab => {
+                    if (tab.dataset.value === e.target.value) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+            });
+
+            // Handle tab clicks
+            userTypeTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const value = tab.dataset.value;
+                    
+                    // Update tabs
+                    userTypeTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Update dropdown value
+                    userType.value = value;
+                    
+                    // Update fields
+                    renderFields(value);
+                });
+            });
+
+            // Form submission logic
+            document.getElementById('register-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                // Form submission logic would go here
+                alert('Registration form submitted!');
+            });
+        });
+    </script>
+    <script src="config.js"></script>
+    <script src="register.js" defer></script>
+</body>
+</html>

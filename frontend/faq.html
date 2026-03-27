@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Elderly Assistance Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 1rem 2rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links span {
+            margin-right: 15px;
+        }
+
+        .logout-btn {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .logout-btn i {
+            margin-right: 5px;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+        }
+
+        .welcome-banner h2 {
+            color: #0277bd;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-banner p {
+            color: #546e7a;
+            font-size: 0.9rem;
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .faq-section h2 {
+            color: #6a11cb;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: #6a11cb;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            margin-top: 1rem;
+            display: none;
+            padding-left: 1rem;
+            border-left: 3px solid #6a11cb;
+            color: #666;
+        }
+
+        .faq-active .faq-question {
+            color: #6a11cb;
+        }
+
+        .faq-active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-active .faq-answer {
+            display: block;
+        }
+
+        .faq-category {
+            margin-top: 3rem;
+        }
+
+        .faq-category h3 {
+            color: #2575fc;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0f7fa;
+        }
+
+        .search-box {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box input {
+            flex-grow: 1;
+            border: none;
+            padding: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .search-box i {
+            color: #6a11cb;
+            margin-right: 0.5rem;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .contact-section h3 {
+            color: #0277bd;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            margin-bottom: 1rem;
+        }
+
+        .contact-button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .contact-button i {
+            margin-right: 0.5rem;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.3);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-column p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="elderly logo.png" alt="Elderly Assistance Portal Logo">
+                    <h1>Elderly Assistance Portal</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <span>Welcome to our FAQ</span>
+                <!-- <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button> -->
+            </div>
+        </nav>
+    </header>
+
+    <div class="welcome-banner">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about our Elderly Assistance Portal services.</p>
+    </div>
+
+    <div class="faq-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search questions..." id="faq-search">
+        </div>
+
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-category">
+                <h3><i class="fas fa-info-circle"></i> General Information</h3>
+                
+                <div class="faq-item faq-active">
+                    <div class="faq-question">
+                        <span>What is the Elderly Assistance Portal?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The Elderly Assistance Portal is a web-based service designed to connect elderly individuals needing support with volunteers who can assist with daily tasks, provide companionship, and address healthcare needs. Our platform also includes a payment system to compensate volunteers for their services.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I register as an elderly user?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To register as an elderly user, visit our homepage and click on the "Register" button. Select "Elderly User" as your account type and fill out the required information. Once registered, you'll be able to log in and access your dashboard where you can complete your profile and submit assistance requests.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I register as a volunteer?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To register as a volunteer, visit our homepage and click on the "Register" button. Select "Volunteer" as your account type and fill out the required information. After registering, you'll be directed to your volunteer dashboard where you can specify your skills, availability, and payment rates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h3><i class="fas fa-user-circle"></i> For Elderly Users</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What services can I request through the portal?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can request various services including:</p>
+                        <ul>
+                            <li>Grocery shopping</li>
+                            <li>Transportation to appointments</li>
+                            <li>Companionship</li>
+                            <li>Healthcare support</li>
+                            <li>Personalized care based on your specific needs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I submit an assistance request?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>After logging in to your dashboard, navigate to the "Submit Assistance Request" section. Fill out the form with details about the help needed, urgency level, preferred time, location, and your budget. Click "Submit Request" to send your request to potential volunteers.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I find specific volunteers?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can search for volunteers using our search and filter feature. Enter criteria such as gender, age, location, and price range to find volunteers that match your preferences. You can then view their profiles and initiate contact through our platform.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does it take to match with a volunteer?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>It typically takes up to 5 hours to match you with a suitable volunteer, depending on the urgency of your request and volunteer availability. For high-urgency requests, we prioritize finding a match as quickly as possible.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h3><i class="fas fa-hands-helping"></i> For Volunteers</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I find assistance requests?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>After logging in to your volunteer dashboard, you'll be able to see all available assistance requests that match your skills and location. You can review the details of each request and choose to accept or reject them based on your availability.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I set my payment rates?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>In your volunteer dashboard, go to your profile settings. There, you can specify your payment rates for different types of services. You can update these rates at any time based on your experience and market demand.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do I need to complete a background check?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all volunteers are required to complete a background check before being able to accept assistance requests. This helps ensure the safety and security of our elderly users. The background check process will be initiated when you register as a volunteer.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h3><i class="fas fa-comments"></i> Communication</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I communicate with an elderly user/volunteer?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Once a match is made, you'll be able to communicate through our secure internal messaging system. You can also use our built-in calling feature for real-time communication. All communication is encrypted to ensure privacy and security.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What if I need to cancel a scheduled assistance?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you need to cancel a scheduled assistance, please notify the other party as soon as possible through our messaging system. For volunteers, repeated cancellations may affect your rating and visibility in search results.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h3><i class="fas fa-credit-card"></i> Payments</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does the payment system work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our platform uses a secure payment gateway to handle transactions between elderly users and volunteers. Elderly users can set a budget when submitting assistance requests, and volunteers can specify their rates. Payment is processed after the service is completed and both parties confirm satisfaction.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is there a fee for using the platform?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The Elderly Assistance Portal charges a small service fee for each completed transaction to maintain the platform and ensure quality service. This fee is transparently displayed before payment is processed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h3><i class="fas fa-heartbeat"></i> Healthcare Integration</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How is my medical information protected?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We take your privacy seriously. All medical information is encrypted and stored securely in compliance with healthcare privacy regulations. Only authorized individuals (volunteers, doctors, and family members) whom you've explicitly granted access can view your medical information.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can volunteers help with medication reminders?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, volunteers can help with medication reminders. However, they cannot administer medications unless they have the appropriate healthcare qualifications. Volunteers with healthcare qualifications will have this indicated in their profiles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h3>Still Have Questions?</h3>
+            <p>Our support team is ready to help you with any additional questions or concerns.</p>
+            <button class="contact-button" onclick="window.open('https://mail.google.com/mail/?view=cm&to=support@elderlyassistance.org');">
+                <i class="fas fa-envelope"></i> Contact Support Team
+            </button>
+            
+            
+            
+            </a>
+            
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <p>Elderly Assistance Portal connects seniors with volunteers and services to improve quality of life and independence.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="faq.html">FAQs</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="privacy_policy.html">Privacy Policy</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> Helpline: 1-800-555-HELP</p>
+                <p><i class="fas fa-envelope"></i> support@elderlyassistance.org</p>
+                <div class="social-icons">
+                    <a href="facebook.com"><i class="fab fa-facebook"></i></a>
+                        <a href="x.com"><i class="fab fa-twitter"></i></a>
+                        <a href="instagram.com"><i class="fab fa-instagram"></i></a>
+                        <a href="linkedin.com"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Elderly Assistance Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle FAQ answers
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('faq-active');
+            });
+        });
+
+        // Search functionality
+        document.getElementById('faq-search').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Logout function
+        function logout() {
+            // Add logout functionality here
+            alert('Logging out...');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>
